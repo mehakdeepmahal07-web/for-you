@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aesthetic Safe Journey</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cursive', sans-serif;
+      background: #fffaf9;
+      color: #444;
+      text-align: center;
+    }
+    .page {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .active { display: flex; }
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      background: #f4b6c2;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover { background: #e89cae; }
+    .icon {
+      font-size: 5em;
+      margin: 20px;
+      cursor: pointer;
+    }
+    .letter-box {
+      width: 80%;
+      max-width: 600px;
+      background: #fdfdfd;
+      border: 2px solid #f4b6c2;
+      border-radius: 10px;
+      padding: 30px;
+      font-size: 1.2em;
+      line-height: 1.6;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <!-- Page 1 -->
+  <div id="page1" class="page active">
+    <div class="icon">👩‍❤️‍👩</div>
+    <h1>Hey babes, I have got something for you...</h1>
+    <button onclick="nextPage(2)">Next</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div id="page2" class="page">
+    <h1>If you are ready, click</h1>
+    <button onclick="nextPage(3)">Continue</button>
+  </div>
+
+  <!-- Page 3 -->
+  <div id="page3" class="page">
+    <div class="icon">💐</div>
+    <div class="icon" onclick="nextPage(4)">✉️</div>
+    <p>Open it by clicking on the envelope</p>
+  </div>
+
+  <!-- Page 4 (Letter Page) -->
+  <div id="page4" class="page">
+    <div class="letter-box">
+      <p>May your journey be as endless as the night sky,<br>
+      each step a star guiding you forward,<br>
+      each moment a constellation of new memories.</p>
+
+      <p>Though miles may stretch between us,<br>
+      my wishes travel with you —<br>
+      soft as starlight, steady as the moon.</p>
+
+      <p>✨ Safe travels, Jasmeen. ✨<br>
+      Carry the universe of our friendship wherever you go. 🌸</p>
+    </div>
+    <button onclick="nextPage(3)">Back</button>
+  </div>
+
+  <script>
+    function nextPage(n) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page' + n).classList.add('active');
+    }
+  </script>
+</body>
+</html>
